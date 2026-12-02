@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Quran শিক্ষা</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f7f2;
+    color: #173c2b;
+}
+
+header {
+    background: #087b4b;
+    color: white;
+    text-align: center;
+    padding: 25px 12px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: #075c39;
+    padding: 10px;
+    gap: 8px;
+}
+
+nav button {
+    background: white;
+    color: #075c39;
+    border: none;
+    padding: 11px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+h2 {
+    color: #087b4b;
+}
+
+.arabic {
+    font-size: 36px;
+    direction: rtl;
+    line-height: 2;
+    text-align: center;
+}
+
+.letters {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.letter {
+    background: #e4f5e9;
+    border: 1px solid #b6dfc4;
+    border-radius: 10px;
+    padding: 12px 5px;
+    text-align: center;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.letter:active {
+    background: #b9e8c8;
+}
+
+.small {
+    font-size: 14px;
+    color: #426b54;
+}
+
+.example {
+    display: inline-block;
+    background: #e4f5e9;
+    padding: 15px;
+    margin: 5px;
+    border-radius: 10px;
+    font-size: 32px;
+}
+
+.quiz-button {
+    background: #087b4b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #075c39;
+    color: white;
+    margin-top: 25px;
+}
+
+@media(max-width: 450px) {
+    .letters {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📖 Easy Quran শিক্ষা</h1>
+    <p>সহজভাবে শিখুন পবিত্র কুরআন</p>
+</header>
+
+<nav>
+    <button onclick="showSection('home')">হোম</button>
+    <button onclick="showSection('letters')">আরবি হরফ</button>
+    <button onclick="showSection('harakat')">হরকত শিক্ষা</button>
+    <button onclick="showSection('quiz')">অনুশীলন</button>
+</nav>
+
+<main>
+
+<section id="home" class="card">
+    <h2>আসসালামু আলাইকুম 🌙</h2>
+    <p>
+        Easy Quran শিক্ষা অ্যাপে আপনাকে স্বাগতম।
+        এখানে ধাপে ধাপে আরবি বর্ণমালা,
+        হরকত এবং কুরআন পড়ার প্রাথমিক শিক্ষা
+        নিতে পারবেন।
+    </p>
+
+    <div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <p style="text-align:center">
+        বিসমিল্লাহির রাহমানির রাহিম
+    </p>
+</section>
+
+<section id="letters" class="card" style="display:none">
+    <h2>আরবি ২৮টি বর্ণমালা</h2>
+    <p>যেকোনো হরফে চাপ দিলে তার নাম দেখতে পারবেন।</p>
+
+    <div class="letters" id="letterList"></div>
+
+    <h3 id="letterInfo" style="text-align:center">
+        একটি হরফ নির্বাচন করুন
+    </h3>
+</section>
+
+<section id="harakat" class="card" style="display:none">
+    <h2>যবর, যের ও পেশ শিক্ষা</h2>
+
+    <div style="text-align:center">
+        <div class="example">بَ</div>
+        <p>যবর — বা</p>
+
+        <div class="example">بِ</div>
+        <p>যের — বি</p>
+
+        <div class="example">بُ</div>
+        <p>পেশ — বু</p>
+    </div>
+
+    <p>
+        হরকত আরবি অক্ষরের উচ্চারণ বুঝতে সাহায্য করে।
+        প্রতিদিন অনুশীলন করুন।
+    </p>
+</section>
+
+<section id="quiz" class="card" style="display:none">
+    <h2>নিজেকে যাচাই করুন</h2>
+
+    <p>নিচের কোনটি আলিফ?</p>
+
+    <button class="quiz-button" onclick="checkAnswer('ا')">ا</button>
+    <button class="quiz-button" onclick="checkAnswer('ب')">ب</button>
+    <button class="quiz-button" onclick="checkAnswer('ت')">ت</button>
+
+    <h3 id="result"></h3>
+</section>
+
+</main>
+
+<footer>
+    <p>Easy Quran শিক্ষা</p>
+    <p>শিখুন, বুঝুন এবং অনুশীলন করুন।</p>
+</footer>
+
+<script>
+
+const letters = [
+    ["ا","আলিফ"],
+    ["ب","বা"],
+    ["ت","তা"],
+    ["ث","ছা"],
+    ["ج","জীম"],
+    ["ح","হা"],
+    ["خ","খা"],
+    ["د","দাল"],
+    ["ذ","যাল"],
+    ["ر","রা"],
+    ["ز","যাই"],
+    ["س","সীন"],
+    ["ش","শীন"],
+    ["ص","সোয়াদ"],
+    ["ض","দোয়াদ"],
+    ["ط","তোয়া"],
+    ["ظ","যোয়া"],
+    ["ع","আইন"],
+    ["غ","গইন"],
+    ["ف","ফা"],
+    ["ق","ক্বাফ"],
+    ["ك","কাফ"],
+    ["ل","লাম"],
+    ["م","মীম"],
+    ["ن","নূন"],
+    ["ه","হা"],
+    ["و","ওয়াও"],
+    ["ي","ইয়া"]
+];
+
+const list = document.getElementById("letterList");
+
+letters.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "letter";
+    div.innerHTML = item[0];
+
+    div.onclick = function() {
+        document.getElementById("letterInfo").innerHTML =
+            item[0] + " — " + item[1];
+    };
+
+    list.appendChild(div);
+});
+
+function showSection(id) {
+    document.querySelectorAll("main section").forEach(section => {
+        section.style.display = "none";
+    });
+
+    document.getElementById(id).style.display = "block";
+}
+
+function checkAnswer(answer) {
+    const result = document.getElementById("result");
+
+    if (answer === "ا") {
+        result.innerHTML = "সঠিক উত্তর! আলহামদুলিল্লাহ।";
+        result.style.color = "green";
+    } else {
+        result.innerHTML = "আবার চেষ্টা করুন।";
+        result.style.color = "red";
+    }
+}
+
+</script>
+
+</body>
+</html>
