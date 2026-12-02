@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Quran</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#fff0f7;color:#54143c
+}
+header{
+ background:linear-gradient(135deg,#ff8fc7,#d82c83);
+ color:white;text-align:center;padding:25px 12px;
+ border-radius:0 0 28px 28px
+}
+header h1{margin:8px}
+main{max-width:750px;margin:auto;padding:15px}
+button{
+ border:0;border-radius:10px;padding:12px;
+ background:#d82c83;color:white;font-size:16px;
+ cursor:pointer
+}
+.card{
+ background:white;padding:16px;margin:12px 0;
+ border-radius:15px;box-shadow:0 3px 12px #d82c8318
+}
+.books{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+.book{
+ background:white;border:1px solid #ffc0df;
+ border-radius:14px;padding:15px;text-align:center
+}
+.book .icon{font-size:36px}
+.book h3{color:#b51d6a}
+.book button{width:100%}
+.hidden{display:none}
+.back{background:#ffe0ef;color:#a61965;margin-bottom:12px}
+.surah{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:12px;background:white;
+ border:1px solid #ffd1e6;border-radius:10px;margin:8px 0
+}
+.surah button{padding:9px}
+.arabic{
+ direction:rtl;text-align:right;font-size:29px;
+ line-height:2.1
+}
+.translation{line-height:1.8;margin-top:8px}
+audio{width:100%;margin-top:10px}
+footer{text-align:center;padding:20px;color:#9c4b77}
+@media(max-width:390px){
+ .books{grid-template-columns:1fr}
+ .arabic{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div style="font-size:45px">📖</div>
+ <h1>Easy Quran</h1>
+ <p>সহজভাবে কুরআন ও ইসলামিক শিক্ষা</p>
+</header>
+
+<main>
+
+<section id="home">
+ <h2>📚 ইসলামিক লাইব্রেরি</h2>
+ <div class="books">
+
+  <div class="book">
+   <div class="icon">📘</div>
+   <h3>নূরানি কায়দা</h3>
+   <p>আলিফ থেকে আরবি হরফ শিক্ষা</p>
+   <button onclick="openBook('qaida')">বই খুলুন</button>
+  </div>
+
+  <div class="book">
+   <div class="icon">📗</div>
+   <h3>আমপারা</h3>
+   <p>কুরআনের শেষ পারা</p>
+   <button onclick="openBook('ampara')">বই খুলুন</button>
+  </div>
+
+  <div class="book">
+   <div class="icon">📖</div>
+   <h3>সম্পূর্ণ কুরআন</h3>
+   <p>১১৪টি সূরা</p>
+   <button onclick="openBook('quran')">কুরআন খুলুন</button>
+  </div>
+
+  <div class="book">
+   <div class="icon">⚖️</div>
+   <h3>মাসআলা-মাসায়েল</h3>
+   <button onclick="openBook('masala')">বই খুলুন</button>
+  </div>
+
+  <div class="book">
+   <div class="icon">🕌</div>
+   <h3>নবীজির জীবনী</h3>
+   <button onclick="openBook('seerah')">বই খুলুন</button>
+  </div>
+
+  <div class="book">
+   <div class="icon">🌸</div>
+   <h3>মুসলিম নারীদের শিক্ষা</h3>
+   <button onclick="openBook('women')">বই খুলুন</button>
+  </div>
+
+  <div class="book">
+   <div class="icon">📚</div>
+   <h3>হাদিস শিক্ষা</h3>
+   <button onclick="openBook('hadith')">বই খুলুন</button>
+  </div>
+
+  <div class="book">
+   <div class="icon">🤲</div>
+   <h3>দৈনন্দিন দোয়া</h3>
+   <button onclick="openBook('dua')">বই খুলুন</button>
+  </div>
+
+  <div class="book">
+   <div class="icon">💧</div>
+   <h3>অজু ও গোসল</h3>
+   <button onclick="openBook('purity')">বই খুলুন</button>
+  </div>
+
+  <div class="book">
+   <div class="icon">🕋</div>
+   <h3>নামাজ শিক্ষা</h3>
+   <button onclick="openBook('prayer')">বই খুলুন</button>
+  </div>
+
+ </div>
+</section
